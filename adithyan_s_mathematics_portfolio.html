@@ -1,0 +1,1141 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Adithyan S — Mathematics Portfolio</title>
+  <meta name="description" content="First-year mathematics student learning how to do research, aiming for a PhD in Mathematics. B.Sc. (Hons.) Mathematics, Lovely Professional University." />
+
+  <!-- Google Fonts with graceful offline system fallbacks -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Crimson+Pro:ital,wght@0,400;0,500;0,600;1,400&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', '-apple-system', 'BlinkMacSystemFont', 'Segoe UI', 'Roboto', 'sans-serif'],
+            serif: ['Playfair Display', 'Crimson Pro', 'Georgia', 'Cambria', 'Times New Roman', 'serif'],
+            editorial: ['Crimson Pro', 'Georgia', 'serif'],
+            mono: ['JetBrains Mono', 'ui-monospace', 'SFMono-Regular', 'Menlo', 'Monaco', 'Consolas', 'monospace'],
+          },
+          colors: {
+            paper: {
+              light: '#FAF9F5',
+              cardLight: '#FFFFFF',
+              borderLight: '#E4E0D8',
+              dark: '#0C0F14',
+              cardDark: '#131821',
+              borderDark: '#232B38',
+            },
+            accent: {
+              indigo: '#243E7A',
+              indigoLight: '#5C85E6',
+              amber: '#B45309',
+              amberLight: '#F59E0B',
+            }
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    /* Custom scrollbar and subtle editorial polish */
+    :root {
+      --grid-color: rgba(36, 62, 122, 0.055);
+    }
+    html.dark {
+      --grid-color: rgba(148, 163, 184, 0.055);
+    }
+
+    body {
+      font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Subtle mathematical coordinate graph paper background */
+    .math-grid-bg {
+      background-image:
+        linear-gradient(to right, var(--grid-color) 1px, transparent 1px),
+        linear-gradient(to bottom, var(--grid-color) 1px, transparent 1px);
+      background-size: 40px 40px;
+    }
+
+    /* Interactive canvas container */
+    #mathCanvas {
+      display: block;
+      width: 100%;
+      height: 100%;
+    }
+
+    /* Smooth modal & lightbox transitions */
+    .modal-backdrop {
+      transition: opacity 0.25s ease;
+    }
+    .modal-panel {
+      transition: transform 0.28s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.25s ease;
+    }
+
+    /* Lightbox zoom state */
+    #lightboxImg {
+      transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+      cursor: zoom-in;
+    }
+    #lightboxImg.zoomed {
+      transform: scale(1.65);
+      cursor: zoom-out;
+    }
+
+    /* Custom selection color */
+    ::selection {
+      background-color: rgba(36, 62, 122, 0.18);
+      color: inherit;
+    }
+  </style>
+</head>
+<body class="bg-paper-light text-slate-900 dark:bg-paper-dark dark:text-slate-100 math-grid-bg transition-colors duration-300 min-h-screen flex flex-col">
+
+  <!-- Top Navigation Bar -->
+  <header class="sticky top-0 z-40 backdrop-blur-md bg-paper-light/85 dark:bg-paper-dark/85 border-b border-paper-borderLight dark:border-paper-borderDark transition-colors duration-300">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
+      <!-- Brand / Monograph Header -->
+      <a href="#top" class="flex items-center gap-2.5 group focus:outline-none">
+        <span class="w-8 h-8 rounded-lg bg-slate-900 dark:bg-slate-100 text-paper-light dark:text-paper-dark font-serif italic font-semibold text-lg flex items-center justify-center shadow-sm group-hover:scale-105 transition-transform">
+          &int;
+        </span>
+        <div class="flex flex-col">
+          <span class="font-mono text-[10px] uppercase tracking-[0.2em] text-slate-500 dark:text-slate-400 leading-none">
+            Portfolio &middot; Mathematics
+          </span>
+          <span class="font-serif font-semibold text-base sm:text-lg tracking-tight text-slate-900 dark:text-white leading-tight mt-0.5">
+            Adithyan S
+          </span>
+        </div>
+      </a>
+
+      <!-- Desktop Navigation Links -->
+      <nav aria-label="Primary Navigation" class="hidden md:flex items-center gap-1 text-sm font-medium text-slate-600 dark:text-slate-300">
+        <a href="#about" class="nav-link px-3 py-1.5 rounded-lg hover:bg-slate-200/60 dark:hover:bg-slate-800/70 transition-colors">About</a>
+        <a href="#phd-path" class="nav-link px-3 py-1.5 rounded-lg hover:bg-slate-200/60 dark:hover:bg-slate-800/70 transition-colors">Academic Roadmap</a>
+        <a href="#experience" class="nav-link px-3 py-1.5 rounded-lg hover:bg-slate-200/60 dark:hover:bg-slate-800/70 transition-colors">Experience &amp; Ventures</a>
+        <a href="#certifications" class="nav-link px-3 py-1.5 rounded-lg hover:bg-slate-200/60 dark:hover:bg-slate-800/70 transition-colors">Credentials</a>
+        <a href="#skills" class="nav-link px-3 py-1.5 rounded-lg hover:bg-slate-200/60 dark:hover:bg-slate-800/70 transition-colors">Toolkit</a>
+        <a href="#contact" class="nav-link px-3 py-1.5 rounded-lg hover:bg-slate-200/60 dark:hover:bg-slate-800/70 transition-colors">Contact</a>
+      </nav>
+
+      <!-- Theme Toggle & Mobile Menu Button -->
+      <div class="flex items-center gap-2">
+        <button
+          id="themeToggle"
+          type="button"
+          aria-label="Toggle dark or light theme"
+          class="p-2.5 rounded-xl border border-paper-borderLight dark:border-paper-borderDark bg-white dark:bg-paper-cardDark text-slate-700 dark:text-slate-200 hover:border-slate-400 dark:hover:border-slate-600 transition-all shadow-sm"
+          title="Switch Light / Dark Mode"
+        >
+          <!-- Sun Icon (shown in dark mode) -->
+          <svg id="sunIcon" class="w-4 h-4 hidden dark:block text-amber-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32l1.41 1.41M2 12h2m16 0h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+          </svg>
+          <!-- Moon Icon (shown in light mode) -->
+          <svg id="moonIcon" class="w-4 h-4 block dark:hidden text-slate-700" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+        </button>
+
+        <button
+          id="mobileMenuBtn"
+          type="button"
+          aria-label="Open menu"
+          aria-expanded="false"
+          class="md:hidden p-2.5 rounded-xl border border-paper-borderLight dark:border-paper-borderDark bg-white dark:bg-paper-cardDark text-slate-700 dark:text-slate-200"
+        >
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"></path>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Dropdown Navigation -->
+    <div id="mobileMenu" class="hidden md:hidden border-t border-paper-borderLight dark:border-paper-borderDark bg-paper-light dark:bg-paper-dark px-4 py-3 space-y-1">
+      <a href="#about" class="mobile-nav-link block px-3 py-2 rounded-lg text-sm font-medium hover:bg-slate-200/60 dark:hover:bg-slate-800">About</a>
+      <a href="#phd-path" class="mobile-nav-link block px-3 py-2 rounded-lg text-sm font-medium hover:bg-slate-200/60 dark:hover:bg-slate-800">Academic Roadmap</a>
+      <a href="#experience" class="mobile-nav-link block px-3 py-2 rounded-lg text-sm font-medium hover:bg-slate-200/60 dark:hover:bg-slate-800">Experience &amp; Ventures</a>
+      <a href="#certifications" class="mobile-nav-link block px-3 py-2 rounded-lg text-sm font-medium hover:bg-slate-200/60 dark:hover:bg-slate-800">Verified Credentials</a>
+      <a href="#skills" class="mobile-nav-link block px-3 py-2 rounded-lg text-sm font-medium hover:bg-slate-200/60 dark:hover:bg-slate-800">Toolkit &amp; Disciplines</a>
+      <a href="#contact" class="mobile-nav-link block px-3 py-2 rounded-lg text-sm font-medium hover:bg-slate-200/60 dark:hover:bg-slate-800">Correspondence</a>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main id="top" class="flex-1">
+
+    <!-- HERO SECTION WITH EDITORIAL PORTRAIT FIGURE -->
+    <section class="relative overflow-hidden border-b border-paper-borderLight dark:border-paper-borderDark">
+      <!-- Interactive Mathematical Curves Canvas -->
+      <div class="absolute inset-0 pointer-events-none opacity-65 dark:opacity-50" aria-hidden="true">
+        <canvas id="mathCanvas"></canvas>
+      </div>
+
+      <div class="relative max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-20 lg:py-24">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+
+          <!-- Left Column: Typography & Actions -->
+          <div class="lg:col-span-7">
+            <!-- Eyebrow Tag -->
+            <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-white/95 dark:bg-paper-cardDark/95 border border-paper-borderLight dark:border-paper-borderDark shadow-sm mb-6">
+              <span class="w-2 h-2 rounded-full bg-accent-indigo dark:bg-accent-indigoLight animate-pulse"></span>
+              <span class="font-mono text-xs font-medium tracking-widest uppercase text-slate-600 dark:text-slate-300">
+                PORTFOLIO &middot; MATHEMATICS
+              </span>
+            </div>
+
+            <!-- Name -->
+            <h1 class="font-serif text-4xl sm:text-6xl font-bold tracking-tight text-slate-900 dark:text-white leading-[1.08]">
+              Adithyan S
+            </h1>
+
+            <!-- Subtitle -->
+            <p class="mt-5 font-editorial text-xl sm:text-2xl text-slate-700 dark:text-slate-200 font-normal leading-relaxed">
+              First-year mathematics student learning how to do research, aiming for a PhD in Mathematics.
+            </p>
+
+            <!-- Affiliation Badge -->
+            <div class="mt-6 flex flex-wrap items-center gap-3">
+              <div class="inline-flex items-center gap-2.5 px-4 py-2.5 rounded-xl bg-white/95 dark:bg-paper-cardDark/95 border border-paper-borderLight dark:border-paper-borderDark shadow-sm">
+                <svg class="w-4 h-4 text-accent-indigo dark:text-accent-indigoLight shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M12 14l9-5-9-5-9 5 9 5z"></path>
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M12 14l6.16-3.422a12.083 12.083 0 01.665 6.479A11.952 11.952 0 0012 20.055a11.952 11.952 0 00-6.824-2.998 12.078 12.078 0 01.665-6.479L12 14z"></path>
+                </svg>
+                <span class="text-sm font-medium text-slate-800 dark:text-slate-200">
+                  B.Sc. (Hons.) Mathematics &middot; Lovely Professional University
+                </span>
+              </div>
+            </div>
+
+            <!-- Quick Action Buttons -->
+            <div class="mt-8 flex flex-wrap items-center gap-3">
+              <a href="#phd-path" class="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-slate-900 dark:bg-white text-white dark:text-slate-900 text-sm font-medium hover:bg-accent-indigo dark:hover:bg-slate-100 transition-all shadow-sm">
+                <span>Explore Research Path</span>
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3"></path>
+                </svg>
+              </a>
+              <a href="#certifications" class="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-white dark:bg-paper-cardDark text-slate-800 dark:text-slate-100 border border-paper-borderLight dark:border-paper-borderDark text-sm font-medium hover:border-slate-400 dark:hover:border-slate-500 transition-all shadow-sm">
+                <span>View Certificates</span>
+              </a>
+              <a href="#contact" class="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-transparent text-slate-700 dark:text-slate-300 hover:text-slate-950 dark:hover:text-white underline decoration-slate-300 dark:decoration-slate-600 underline-offset-4 text-sm font-medium transition-colors">
+                <span>Get in Touch</span>
+              </a>
+            </div>
+          </div>
+
+          <!-- Right Column: Editorial Framed Portrait Card -->
+          <div class="lg:col-span-5 flex justify-center lg:justify-end">
+            <figure class="w-full max-w-[330px] p-3.5 rounded-2xl bg-white dark:bg-paper-cardDark border border-paper-borderLight dark:border-paper-borderDark shadow-md">
+              <!-- Top Mathematical Plate Header -->
+              <div class="flex items-center justify-between pb-2.5 mb-2.5 border-b border-paper-borderLight dark:border-paper-borderDark font-mono text-[10px] tracking-wider uppercase text-slate-500 dark:text-slate-400">
+                <span>PLATE I &middot; PORTRAIT</span>
+                <span>LPU &bull; IN</span>
+              </div>
+
+              <!-- Portrait Container (Save photo as profile.jpg OR keep WhatsApp Image 2026-11-26 at 2.37.25 AM.jpeg in same folder) -->
+              <div class="relative aspect-[4/5] w-full overflow-hidden rounded-xl bg-slate-100 dark:bg-slate-800 border border-paper-borderLight dark:border-paper-borderDark">
+                <img
+                  src="WhatsApp Image 2026-11-26 at 2.37.25 AM.jpeg"
+                  data-alt-src="profile.jpeg"
+                  alt="Portrait of Adithyan S — B.Sc. (Hons.) Mathematics student at Lovely Professional University"
+                  style="object-fit: cover; object-position: top center;"
+                  class="w-full h-full transition-transform duration-500 hover:scale-[1.03]"
+                  onerror="if(!this.dataset.triedAlt){this.dataset.triedAlt='1';this.src=this.dataset.altSrc;}else{this.onerror=null;this.src='https://placehold.co/600x750/1e293b/f8fafc?text=Adithyan+S';}"
+                />
+                <!-- Subtle bottom vignette overlay -->
+                <div class="absolute inset-x-0 bottom-0 h-14 bg-gradient-to-t from-slate-950/35 to-transparent pointer-events-none"></div>
+              </div>
+
+              <!-- Figure Caption -->
+              <figcaption class="mt-3 pt-2.5 border-t border-paper-borderLight dark:border-paper-borderDark font-mono text-[11px] leading-snug text-slate-600 dark:text-slate-300">
+                <span class="font-semibold text-slate-900 dark:text-white">FIG. 01</span> &mdash; ADITHYAN S | B.SC. (HONS.) MATHEMATICS
+              </figcaption>
+            </figure>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 01: ABOUT -->
+    <section id="about" class="py-16 sm:py-20 border-b border-paper-borderLight dark:border-paper-borderDark scroll-mt-16">
+      <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
+          <!-- Section Heading Column -->
+          <div class="lg:col-span-4">
+            <span class="font-mono text-xs uppercase tracking-[0.2em] text-accent-indigo dark:text-accent-indigoLight font-semibold">
+              &sect; 01 &middot; ABOUT
+            </span>
+            <h2 class="mt-2 font-serif text-3xl sm:text-4xl font-semibold text-slate-900 dark:text-white">
+              About
+            </h2>
+            <p class="mt-3 text-sm text-slate-500 dark:text-slate-400 leading-relaxed">
+              Foundations in undergraduate mathematics, curiosity-driven problem solving, and long-term doctoral preparation.
+            </p>
+
+            <!-- Mathematical Domain Callout Card -->
+            <div class="mt-6 p-4 rounded-2xl bg-white dark:bg-paper-cardDark border border-paper-borderLight dark:border-paper-borderDark shadow-sm">
+              <div class="font-mono text-[11px] uppercase tracking-wider text-slate-400 dark:text-slate-500 mb-2.5">
+                Mathematical Horizons
+              </div>
+              <div class="flex flex-wrap gap-1.5 text-xs font-medium text-slate-700 dark:text-slate-300">
+                <span class="px-2.5 py-1 rounded-md bg-slate-100 dark:bg-slate-800/80">AI Foundations</span>
+                <span class="px-2.5 py-1 rounded-md bg-slate-100 dark:bg-slate-800/80">Encryption</span>
+                <span class="px-2.5 py-1 rounded-md bg-slate-100 dark:bg-slate-800/80">Quantum Computing</span>
+                <span class="px-2.5 py-1 rounded-md bg-slate-100 dark:bg-slate-800/80">Chaos Theory</span>
+                <span class="px-2.5 py-1 rounded-md bg-slate-100 dark:bg-slate-800/80">Game Theory</span>
+                <span class="px-2.5 py-1 rounded-md bg-slate-100 dark:bg-slate-800/80">Fractals</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Narrative Column (100% Exact Preserved Text) -->
+          <div class="lg:col-span-8">
+            <div class="p-6 sm:p-9 rounded-2xl bg-white dark:bg-paper-cardDark border border-paper-borderLight dark:border-paper-borderDark shadow-sm space-y-5 text-base sm:text-[17px] text-slate-700 dark:text-slate-300 leading-relaxed">
+              <p class="font-medium text-slate-900 dark:text-white">
+                I am studying a four-year B.Sc. (Hons.) in Mathematics at Lovely Professional University. My aim is a PhD in Mathematics, and I plan to apply after finishing the full degree.
+              </p>
+              <p>
+                Studying math feels a lot like getting hooked on a really good puzzle&mdash;there is nothing quite like that sudden rush when a messy problem finally makes sense and everything clicks into place. Once you get past the dry textbooks, you realize math isn't just about memorizing formulas; it's a playground for curious minds with endless room to explore.
+              </p>
+              <p>
+                Today, diving into math lets you branch out into genuinely cool, futuristic territory like training AI, designing unbreakable encryption, or exploring quantum computing. Even on the theoretical side, you get to play with mind-bending ideas like chaos theory, game theory, and fractals, proving that math is a creative, living tool that helps us make sense of the world and build whatever comes next.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 02: PATH TO A PHD -->
+    <section id="phd-path" class="py-16 sm:py-20 border-b border-paper-borderLight dark:border-paper-borderDark scroll-mt-16">
+      <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="max-w-2xl mb-10">
+          <span class="font-mono text-xs uppercase tracking-[0.2em] text-accent-indigo dark:text-accent-indigoLight font-semibold">
+            &sect; 02 &middot; ACADEMIC ROADMAP
+          </span>
+          <h2 class="mt-2 font-serif text-3xl sm:text-4xl font-semibold text-slate-900 dark:text-white">
+            Path to a PhD
+          </h2>
+          <p class="mt-2 text-sm sm:text-base text-slate-600 dark:text-slate-400">
+            A structured four-year undergraduate plan focused on rigorous mathematical foundations before doctoral applications.
+          </p>
+        </div>
+
+        <!-- Timeline Cards -->
+        <div class="relative pl-6 sm:pl-8 border-l-2 border-slate-300 dark:border-slate-700 space-y-8">
+
+          <!-- Step 1: Now First Year -->
+          <div class="relative">
+            <span class="absolute -left-[33px] sm:-left-[41px] top-1.5 w-4 h-4 rounded-full bg-accent-indigo dark:bg-accent-indigoLight ring-4 ring-paper-light dark:ring-paper-dark"></span>
+            <div class="p-6 sm:p-7 rounded-2xl bg-white dark:bg-paper-cardDark border border-paper-borderLight dark:border-paper-borderDark shadow-sm">
+              <div class="flex flex-wrap items-center gap-2 mb-2.5">
+                <span class="px-2.5 py-0.5 rounded-md bg-blue-50 dark:bg-blue-950/60 text-accent-indigo dark:text-blue-300 font-mono text-xs font-semibold tracking-wider uppercase border border-blue-200/70 dark:border-blue-800/60">
+                  NOW &middot; FIRST YEAR
+                </span>
+              </div>
+              <h3 class="font-serif text-xl sm:text-2xl font-semibold text-slate-900 dark:text-white">
+                Build the foundations
+              </h3>
+              <p class="mt-2 text-slate-600 dark:text-slate-300 text-sm sm:text-base leading-relaxed">
+                Core undergraduate mathematics, and learning how to do research.
+              </p>
+            </div>
+          </div>
+
+          <!-- Step 2: After the 4-Year Degree -->
+          <div class="relative">
+            <span class="absolute -left-[33px] sm:-left-[41px] top-1.5 w-4 h-4 rounded-full bg-slate-400 dark:bg-slate-600 ring-4 ring-paper-light dark:ring-paper-dark"></span>
+            <div class="p-6 sm:p-7 rounded-2xl bg-white dark:bg-paper-cardDark border border-paper-borderLight dark:border-paper-borderDark shadow-sm">
+              <div class="flex flex-wrap items-center gap-2 mb-2.5">
+                <span class="px-2.5 py-0.5 rounded-md bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 font-mono text-xs font-semibold tracking-wider uppercase">
+                  AFTER THE 4-YEAR DEGREE
+                </span>
+              </div>
+              <h3 class="font-serif text-xl sm:text-2xl font-semibold text-slate-900 dark:text-white">
+                Apply for doctoral programmes
+              </h3>
+              <p class="mt-2 text-slate-600 dark:text-slate-300 text-sm sm:text-base leading-relaxed">
+                I plan to apply once the degree is complete, not during the final year.
+              </p>
+
+              <!-- Target Programmes Sub-panel -->
+              <div class="mt-5 pt-5 border-t border-paper-borderLight dark:border-paper-borderDark">
+                <div class="font-mono text-xs uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-3">
+                  Target programmes
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                  <!-- TIFR GS -->
+                  <div class="p-4 rounded-xl bg-paper-light dark:bg-slate-900/70 border border-paper-borderLight dark:border-paper-borderDark flex items-start gap-3.5">
+                    <div class="w-10 h-10 rounded-lg bg-slate-900 dark:bg-slate-800 text-white font-mono text-xs font-bold flex items-center justify-center shrink-0">
+                      TIFR
+                    </div>
+                    <div>
+                      <div class="font-semibold text-slate-900 dark:text-white text-sm sm:text-base">
+                        TIFR GS
+                      </div>
+                      <div class="text-xs sm:text-sm text-slate-700 dark:text-slate-200 font-medium mt-0.5">
+                        Integrated PhD in Mathematics
+                      </div>
+                      <div class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
+                        Tata Institute of Fundamental Research
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- IIT Madras -->
+                  <div class="p-4 rounded-xl bg-paper-light dark:bg-slate-900/70 border border-paper-borderLight dark:border-paper-borderDark flex items-start gap-3.5">
+                    <div class="w-10 h-10 rounded-lg bg-slate-900 dark:bg-slate-800 text-white font-mono text-xs font-bold flex items-center justify-center shrink-0">
+                      IITM
+                    </div>
+                    <div>
+                      <div class="font-semibold text-slate-900 dark:text-white text-sm sm:text-base">
+                        IIT Madras
+                      </div>
+                      <div class="text-xs sm:text-sm text-slate-700 dark:text-slate-200 font-medium mt-0.5">
+                        Direct PhD in Mathematics
+                      </div>
+                      <div class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
+                        Indian Institute of Technology Madras
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 03: EXPERIENCE & VENTURES -->
+    <section id="experience" class="py-16 sm:py-20 border-b border-paper-borderLight dark:border-paper-borderDark scroll-mt-16">
+      <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="mb-8">
+          <span class="font-mono text-xs uppercase tracking-[0.2em] text-accent-indigo dark:text-accent-indigoLight font-semibold">
+            &sect; 03 &middot; EXPERIENCE &amp; VENTURES
+          </span>
+          <h2 class="mt-2 font-serif text-3xl sm:text-4xl font-semibold text-slate-900 dark:text-white">
+            Experience &amp; Projects
+          </h2>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-8">
+          <!-- Experience Card -->
+          <article class="p-6 sm:p-7 rounded-2xl bg-white dark:bg-paper-cardDark border border-paper-borderLight dark:border-paper-borderDark shadow-sm flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-4">
+                <span class="font-mono text-[11px] uppercase tracking-wider text-slate-400">Experience</span>
+                <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-emerald-50 dark:bg-emerald-950/50 text-emerald-700 dark:text-emerald-300 font-mono text-xs font-semibold uppercase tracking-wider border border-emerald-200/70 dark:border-emerald-800/50">
+                  <span class="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"></span>
+                  ONGOING &middot; CORIZO
+                </span>
+              </div>
+              <h3 class="font-serif text-xl sm:text-2xl font-semibold text-slate-900 dark:text-white">
+                Cyber Security Internship
+              </h3>
+              <p class="mt-2.5 text-slate-600 dark:text-slate-300 text-sm sm:text-base leading-relaxed">
+                Currently interning in cyber security with Corizo.
+              </p>
+            </div>
+          </article>
+
+          <!-- Project Card -->
+          <article class="p-6 sm:p-7 rounded-2xl bg-white dark:bg-paper-cardDark border border-paper-borderLight dark:border-paper-borderDark shadow-sm flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-4">
+                <span class="font-mono text-[11px] uppercase tracking-wider text-slate-400">Project</span>
+                <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-amber-50 dark:bg-amber-950/50 text-amber-800 dark:text-amber-300 font-mono text-xs font-semibold uppercase tracking-wider border border-amber-200/70 dark:border-amber-800/50">
+                  <span class="w-1.5 h-1.5 rounded-full bg-amber-500"></span>
+                  ONGOING
+                </span>
+              </div>
+              <h3 class="font-serif text-xl sm:text-2xl font-semibold text-slate-900 dark:text-white">
+                Prana
+              </h3>
+              <p class="mt-2.5 text-slate-600 dark:text-slate-300 text-sm sm:text-base leading-relaxed">
+                A healing accessories brand I am founding, with products such as seven chakra bracelets. The work is ongoing.
+              </p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 04: VERIFIED CREDENTIALS (WITH REAL CERTIFICATE IMAGES & LIGHTBOX) -->
+    <section id="certifications" class="py-16 sm:py-20 border-b border-paper-borderLight dark:border-paper-borderDark scroll-mt-16">
+      <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="max-w-2xl mb-10">
+          <span class="font-mono text-xs uppercase tracking-[0.2em] text-accent-indigo dark:text-accent-indigoLight font-semibold">
+            &sect; 04 &middot; VERIFIED CREDENTIALS
+          </span>
+          <h2 class="mt-2 font-serif text-3xl sm:text-4xl font-semibold text-slate-900 dark:text-white">
+            Certifications
+          </h2>
+          <p class="mt-2 text-sm sm:text-base text-slate-600 dark:text-slate-400">
+            Official conference recognition and training credentials. Click either certificate image to inspect the full document in high resolution.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+
+          <!-- Certificate Card 1: RAFAS 2026 -->
+          <article class="group rounded-2xl bg-white dark:bg-paper-cardDark border border-paper-borderLight dark:border-paper-borderDark hover:border-slate-400 dark:hover:border-slate-500 shadow-sm transition-all overflow-hidden flex flex-col justify-between">
+            <div>
+              <!-- Clickable Certificate Preview Thumbnail -->
+              <button
+                type="button"
+                data-cert="rafas"
+                aria-label="Inspect RAFAS 2026 Certificate in full screen"
+                class="open-lightbox-btn relative block w-full aspect-[16/11] bg-slate-100 dark:bg-slate-900 border-b border-paper-borderLight dark:border-paper-borderDark overflow-hidden text-left focus:outline-none"
+              >
+                <img
+                  src="WhatsApp Image 2026-11-26 at 2.39.31 AM.jpeg"
+                  data-alt-src="rafas2026.jpeg"
+                  alt="Certificate of Recognition — Student Coordinator (Hospitality), RAFAS 2026, Certificate No. 507320"
+                  class="w-full h-full object-cover object-top group-hover:scale-[1.02] transition-transform duration-500"
+                  onerror="if(!this.dataset.triedAlt){this.dataset.triedAlt='1';this.src=this.dataset.altSrc;}else{this.onerror=null;this.src='https://placehold.co/800x550/f8fafc/0f172a?text=RAFAS+2026+Certificate+%23507320';}"
+                />
+                <div class="absolute inset-0 bg-slate-950/0 group-hover:bg-slate-950/25 transition-colors flex items-end justify-between p-3.5">
+                  <span class="px-2.5 py-1 rounded-lg bg-slate-950/80 text-white font-mono text-[11px] backdrop-blur-sm opacity-95 group-hover:opacity-100 transition-opacity inline-flex items-center gap-1.5 shadow">
+                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0zM10 7v6m3-3H7"></path>
+                    </svg>
+                    Click to inspect full certificate
+                  </span>
+                </div>
+              </button>
+
+              <!-- Metadata & Description -->
+              <div class="p-6 sm:p-7">
+                <div class="flex flex-wrap items-center justify-between gap-2 mb-3.5">
+                  <span class="px-2.5 py-1 rounded-md bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 font-mono text-xs font-medium">
+                    25&ndash;26 SEP 2026
+                  </span>
+                  <span class="px-2.5 py-1 rounded-md bg-orange-50 dark:bg-orange-950/50 text-orange-800 dark:text-orange-300 border border-orange-200/80 dark:border-orange-800/50 font-mono text-xs font-semibold">
+                    CERTIFICATE NO. 507320
+                  </span>
+                </div>
+
+                <h3 class="font-serif text-xl sm:text-2xl font-semibold text-slate-900 dark:text-white leading-snug">
+                  Student Coordinator (Hospitality), RAFAS 2026
+                </h3>
+
+                <p class="mt-3 text-sm sm:text-[15px] text-slate-600 dark:text-slate-300 leading-relaxed">
+                  Certificate of Recognition for contributing to the 7th International Conference on Recent Advances in Fundamental and Applied Sciences, organised by the School of Chemical Engineering and Physical Sciences at Lovely Professional University. Issued 23 October 2026.
+                </p>
+              </div>
+            </div>
+
+            <div class="px-6 sm:px-7 py-4 border-t border-paper-borderLight dark:border-paper-borderDark bg-paper-light/50 dark:bg-slate-900/40 flex items-center justify-between gap-3">
+              <span class="font-mono text-xs text-slate-500 dark:text-slate-400">
+                Issued: 23 October 2026
+              </span>
+              <button
+                type="button"
+                data-cert="rafas"
+                class="open-lightbox-btn inline-flex items-center gap-1.5 text-xs font-mono font-semibold text-accent-indigo dark:text-accent-indigoLight hover:underline"
+              >
+                <span>Open Lightbox &rarr;</span>
+              </button>
+            </div>
+          </article>
+
+          <!-- Certificate Card 2: Corizo x Mood Indigo Photography -->
+          <article class="group rounded-2xl bg-white dark:bg-paper-cardDark border border-paper-borderLight dark:border-paper-borderDark hover:border-slate-400 dark:hover:border-slate-500 shadow-sm transition-all overflow-hidden flex flex-col justify-between">
+            <div>
+              <!-- Clickable Certificate Preview Thumbnail -->
+              <button
+                type="button"
+                data-cert="photography"
+                aria-label="Inspect Photography Training Certificate in full screen"
+                class="open-lightbox-btn relative block w-full aspect-[16/11] bg-slate-100 dark:bg-slate-900 border-b border-paper-borderLight dark:border-paper-borderDark overflow-hidden text-left focus:outline-none"
+              >
+                <img
+                  src="WhatsApp Image 2026-11-26 at 2.40.08 AM.jpeg"
+                  data-alt-src="photography.jpeg"
+                  alt="Certificate of Training in Photography — Corizo & Mood Indigo, Dice ID CRZ111719"
+                  class="w-full h-full object-cover object-top group-hover:scale-[1.02] transition-transform duration-500"
+                  onerror="if(!this.dataset.triedAlt){this.dataset.triedAlt='1';this.src=this.dataset.altSrc;}else{this.onerror=null;this.src='https://placehold.co/800x550/f8fafc/0f172a?text=Photography+Certificate+CRZ111719';}"
+                />
+                <div class="absolute inset-0 bg-slate-950/0 group-hover:bg-slate-950/25 transition-colors flex items-end justify-between p-3.5">
+                  <span class="px-2.5 py-1 rounded-lg bg-slate-950/80 text-white font-mono text-[11px] backdrop-blur-sm opacity-95 group-hover:opacity-100 transition-opacity inline-flex items-center gap-1.5 shadow">
+                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0zM10 7v6m3-3H7"></path>
+                    </svg>
+                    Click to inspect full certificate
+                  </span>
+                </div>
+              </button>
+
+              <!-- Metadata & Description -->
+              <div class="p-6 sm:p-7">
+                <div class="flex flex-wrap items-center justify-between gap-2 mb-3.5">
+                  <span class="px-2.5 py-1 rounded-md bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 font-mono text-xs font-medium">
+                    5 OCT 2026 &ndash; 5 NOV 2026
+                  </span>
+                  <span class="px-2.5 py-1 rounded-md bg-purple-50 dark:bg-purple-950/50 text-purple-800 dark:text-purple-300 border border-purple-200/80 dark:border-purple-800/50 font-mono text-xs font-semibold">
+                    DICE ID: CRZ111719
+                  </span>
+                </div>
+
+                <h3 class="font-serif text-xl sm:text-2xl font-semibold text-slate-900 dark:text-white leading-snug">
+                  Certificate of Training in Photography
+                </h3>
+
+                <p class="mt-3 text-sm sm:text-[15px] text-slate-600 dark:text-slate-300 leading-relaxed">
+                  Awarded by Corizo, in association with Mood Indigo, for completing a one-month photography training programme.
+                </p>
+              </div>
+            </div>
+
+            <div class="px-6 sm:px-7 py-4 border-t border-paper-borderLight dark:border-paper-borderDark bg-paper-light/50 dark:bg-slate-900/40 flex items-center justify-between gap-3">
+              <span class="font-mono text-xs text-slate-500 dark:text-slate-400">
+                Corizo &times; Mood Indigo
+              </span>
+              <button
+                type="button"
+                data-cert="photography"
+                class="open-lightbox-btn inline-flex items-center gap-1.5 text-xs font-mono font-semibold text-accent-indigo dark:text-accent-indigoLight hover:underline"
+              >
+                <span>Open Lightbox &rarr;</span>
+              </button>
+            </div>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 05: TOOLKIT & DISCIPLINES -->
+    <section id="skills" class="py-16 sm:py-20 border-b border-paper-borderLight dark:border-paper-borderDark scroll-mt-16">
+      <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
+          <div>
+            <span class="font-mono text-xs uppercase tracking-[0.2em] text-accent-indigo dark:text-accent-indigoLight font-semibold">
+              &sect; 05 &middot; TOOLKIT &amp; DISCIPLINES
+            </span>
+            <h2 class="mt-2 font-serif text-3xl sm:text-4xl font-semibold text-slate-900 dark:text-white">
+              Skills
+            </h2>
+          </div>
+
+          <!-- Interactive Category Filter -->
+          <div role="tablist" aria-label="Filter skills by domain" class="inline-flex flex-wrap gap-1.5 p-1 rounded-xl bg-white dark:bg-paper-cardDark border border-paper-borderLight dark:border-paper-borderDark">
+            <button type="button" data-filter="all" class="skill-filter-btn px-3 py-1.5 rounded-lg text-xs font-medium bg-slate-900 text-white dark:bg-white dark:text-slate-900 transition-colors">
+              All (7)
+            </button>
+            <button type="button" data-filter="math" class="skill-filter-btn px-3 py-1.5 rounded-lg text-xs font-medium text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors">
+              Mathematics
+            </button>
+            <button type="button" data-filter="tech" class="skill-filter-btn px-3 py-1.5 rounded-lg text-xs font-medium text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors">
+              Programming &amp; Logic
+            </button>
+            <button type="button" data-filter="creative" class="skill-filter-btn px-3 py-1.5 rounded-lg text-xs font-medium text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors">
+              Creative
+            </button>
+          </div>
+        </div>
+
+        <!-- Skill Pills Grid (Exact 7 Skills) -->
+        <div id="skillsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5">
+          <div data-category="tech" class="skill-item p-4 rounded-xl bg-white dark:bg-paper-cardDark border border-paper-borderLight dark:border-paper-borderDark hover:border-slate-400 dark:hover:border-slate-500 shadow-sm flex items-center justify-between transition-colors">
+            <span class="font-mono text-sm font-medium text-slate-900 dark:text-white">Python</span>
+            <span class="font-mono text-[11px] text-slate-400">01</span>
+          </div>
+          <div data-category="math" class="skill-item p-4 rounded-xl bg-white dark:bg-paper-cardDark border border-paper-borderLight dark:border-paper-borderDark hover:border-slate-400 dark:hover:border-slate-500 shadow-sm flex items-center justify-between transition-colors">
+            <span class="font-mono text-sm font-medium text-slate-900 dark:text-white">Calculus</span>
+            <span class="font-mono text-[11px] text-slate-400">02</span>
+          </div>
+          <div data-category="math" class="skill-item p-4 rounded-xl bg-white dark:bg-paper-cardDark border border-paper-borderLight dark:border-paper-borderDark hover:border-slate-400 dark:hover:border-slate-500 shadow-sm flex items-center justify-between transition-colors">
+            <span class="font-mono text-sm font-medium text-slate-900 dark:text-white">Linear algebra</span>
+            <span class="font-mono text-[11px] text-slate-400">03</span>
+          </div>
+          <div data-category="math" class="skill-item p-4 rounded-xl bg-white dark:bg-paper-cardDark border border-paper-borderLight dark:border-paper-borderDark hover:border-slate-400 dark:hover:border-slate-500 shadow-sm flex items-center justify-between transition-colors">
+            <span class="font-mono text-sm font-medium text-slate-900 dark:text-white">Discrete mathematics</span>
+            <span class="font-mono text-[11px] text-slate-400">04</span>
+          </div>
+          <div data-category="math" class="skill-item p-4 rounded-xl bg-white dark:bg-paper-cardDark border border-paper-borderLight dark:border-paper-borderDark hover:border-slate-400 dark:hover:border-slate-500 shadow-sm flex items-center justify-between transition-colors">
+            <span class="font-mono text-sm font-medium text-slate-900 dark:text-white">Mathematical proofs</span>
+            <span class="font-mono text-[11px] text-slate-400">05</span>
+          </div>
+          <div data-category="math tech" class="skill-item p-4 rounded-xl bg-white dark:bg-paper-cardDark border border-paper-borderLight dark:border-paper-borderDark hover:border-slate-400 dark:hover:border-slate-500 shadow-sm flex items-center justify-between transition-colors">
+            <span class="font-mono text-sm font-medium text-slate-900 dark:text-white">Problem solving</span>
+            <span class="font-mono text-[11px] text-slate-400">06</span>
+          </div>
+          <div data-category="creative" class="skill-item p-4 rounded-xl bg-white dark:bg-paper-cardDark border border-paper-borderLight dark:border-paper-borderDark hover:border-slate-400 dark:hover:border-slate-500 shadow-sm flex items-center justify-between transition-colors">
+            <span class="font-mono text-sm font-medium text-slate-900 dark:text-white">Photography</span>
+            <span class="font-mono text-[11px] text-slate-400">07</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 06: CORRESPONDENCE -->
+    <section id="contact" class="py-16 sm:py-24 scroll-mt-16">
+      <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="p-8 sm:p-12 rounded-3xl bg-white dark:bg-paper-cardDark border border-paper-borderLight dark:border-paper-borderDark shadow-sm">
+          <div class="max-w-2xl">
+            <span class="font-mono text-xs uppercase tracking-[0.2em] text-accent-indigo dark:text-accent-indigoLight font-semibold">
+              &sect; 06 &middot; CORRESPONDENCE
+            </span>
+            <h2 class="mt-2 font-serif text-3xl sm:text-4xl font-semibold text-slate-900 dark:text-white">
+              Get in touch
+            </h2>
+            <p class="mt-3 text-base sm:text-lg text-slate-600 dark:text-slate-300 leading-relaxed">
+              For research collaboration, reading groups, or advice on applying to Indian PhD programmes in mathematics.
+            </p>
+          </div>
+
+          <div class="mt-8 grid grid-cols-1 md:grid-cols-3 gap-4">
+            <!-- Email Card -->
+            <div class="p-5 rounded-2xl bg-paper-light dark:bg-slate-900/70 border border-paper-borderLight dark:border-paper-borderDark flex flex-col justify-between gap-4">
+              <div>
+                <div class="font-mono text-xs uppercase tracking-wider text-slate-400 mb-1">Email</div>
+                <a href="mailto:shijuadi123@gmail.com" class="font-mono text-sm font-medium text-slate-900 dark:text-white hover:text-accent-indigo dark:hover:text-accent-indigoLight break-all">
+                  shijuadi123@gmail.com
+                </a>
+              </div>
+              <div class="flex items-center gap-2">
+                <a href="mailto:shijuadi123@gmail.com" class="flex-1 text-center px-3 py-2 rounded-lg bg-slate-900 dark:bg-white text-white dark:text-slate-900 text-xs font-medium hover:opacity-90 transition-opacity">
+                  Send Email
+                </a>
+                <button
+                  id="copyEmailBtn"
+                  type="button"
+                  class="px-3 py-2 rounded-lg border border-paper-borderLight dark:border-paper-borderDark bg-white dark:bg-paper-cardDark text-slate-700 dark:text-slate-200 text-xs font-medium hover:border-slate-400 transition-colors"
+                  title="Copy email address"
+                >
+                  Copy
+                </button>
+              </div>
+            </div>
+
+            <!-- LinkedIn Card -->
+            <a
+              href="https://www.linkedin.com/in/adithyan-s-3a322a433"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="group p-5 rounded-2xl bg-paper-light dark:bg-slate-900/70 border border-paper-borderLight dark:border-paper-borderDark hover:border-slate-400 dark:hover:border-slate-500 flex flex-col justify-between gap-4 transition-all"
+            >
+              <div>
+                <div class="font-mono text-xs uppercase tracking-wider text-slate-400 mb-1">LinkedIn</div>
+                <div class="font-mono text-sm font-medium text-slate-900 dark:text-white group-hover:text-accent-indigo dark:group-hover:text-accent-indigoLight break-all">
+                  linkedin.com/in/adithyan-s-3a322a433
+                </div>
+              </div>
+              <div class="inline-flex items-center gap-1.5 text-xs font-medium text-slate-600 dark:text-slate-300">
+                <span>Connect on LinkedIn</span>
+                <svg class="w-3.5 h-3.5 group-hover:translate-x-0.5 transition-transform" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path>
+                </svg>
+              </div>
+            </a>
+
+            <!-- GitHub Card -->
+            <a
+              href="https://github.com/adithyan-shiju"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="group p-5 rounded-2xl bg-paper-light dark:bg-slate-900/70 border border-paper-borderLight dark:border-paper-borderDark hover:border-slate-400 dark:hover:border-slate-500 flex flex-col justify-between gap-4 transition-all"
+            >
+              <div>
+                <div class="font-mono text-xs uppercase tracking-wider text-slate-400 mb-1">GitHub</div>
+                <div class="font-mono text-sm font-medium text-slate-900 dark:text-white group-hover:text-accent-indigo dark:group-hover:text-accent-indigoLight break-all">
+                  github.com/adithyan-shiju
+                </div>
+              </div>
+              <div class="inline-flex items-center gap-1.5 text-xs font-medium text-slate-600 dark:text-slate-300">
+                <span>View GitHub Profile</span>
+                <svg class="w-3.5 h-3.5 group-hover:translate-x-0.5 transition-transform" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path>
+                </svg>
+              </div>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="border-t border-paper-borderLight dark:border-paper-borderDark py-8 bg-white/60 dark:bg-paper-cardDark/60">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500 dark:text-slate-400 font-mono">
+      <div>
+        &copy; 2026 Adithyan S &middot; B.Sc. (Hons.) Mathematics, Lovely Professional University
+      </div>
+      <div>
+        &forall;x &isin; Curiosity, &exist; Proof
+      </div>
+    </div>
+  </footer>
+
+  <!-- FULL-SCREEN CERTIFICATE LIGHTBOX MODAL (WITH ZOOM & METADATA) -->
+  <div id="certLightbox" role="dialog" aria-modal="true" aria-labelledby="lightboxTitle" class="fixed inset-0 z-50 hidden items-center justify-center p-3 sm:p-6">
+    <div id="lightboxBackdrop" class="modal-backdrop fixed inset-0 bg-slate-950/85 backdrop-blur-md"></div>
+
+    <div class="modal-panel relative z-10 w-full max-w-4xl max-h-[92vh] rounded-2xl bg-white dark:bg-paper-cardDark border border-paper-borderLight dark:border-paper-borderDark shadow-2xl flex flex-col overflow-hidden">
+      <!-- Top Control Bar -->
+      <div class="px-4 sm:px-6 py-3.5 border-b border-paper-borderLight dark:border-paper-borderDark flex items-center justify-between gap-3 bg-paper-light dark:bg-slate-900">
+        <div class="min-w-0">
+          <span id="lightboxBadge" class="font-mono text-[11px] font-semibold uppercase tracking-wider text-accent-indigo dark:text-accent-indigoLight block">
+            CERTIFICATE RECORD
+          </span>
+          <h3 id="lightboxTitle" class="font-serif text-base sm:text-lg font-semibold text-slate-900 dark:text-white truncate">
+            Certificate Preview
+          </h3>
+        </div>
+
+        <div class="flex items-center gap-2 shrink-0">
+          <button
+            id="toggleZoomBtn"
+            type="button"
+            class="px-3 py-1.5 rounded-lg border border-paper-borderLight dark:border-paper-borderDark bg-white dark:bg-paper-cardDark text-slate-700 dark:text-slate-200 font-mono text-xs hover:border-slate-400 transition-colors"
+          >
+            Zoom +
+          </button>
+          <button
+            id="closeLightboxBtn"
+            type="button"
+            aria-label="Close certificate lightbox"
+            class="p-2 rounded-lg bg-slate-900 dark:bg-white text-white dark:text-slate-900 hover:opacity-90 transition-opacity"
+          >
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"></path>
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Scrollable Zoomable Image Stage -->
+      <div id="lightboxStage" class="flex-1 overflow-auto bg-slate-100 dark:bg-slate-950 p-4 sm:p-6 flex items-center justify-center min-h-[280px]">
+        <img
+          id="lightboxImg"
+          src=""
+          alt="Full resolution certificate view"
+          class="max-w-full max-h-[64vh] w-auto h-auto rounded-lg shadow-lg border border-slate-200 dark:border-slate-800 select-none"
+        />
+      </div>
+
+      <!-- Bottom Caption Bar -->
+      <div id="lightboxCaption" class="px-4 sm:px-6 py-3 border-t border-paper-borderLight dark:border-paper-borderDark bg-white dark:bg-paper-cardDark text-xs font-mono text-slate-600 dark:text-slate-300 flex flex-wrap items-center justify-between gap-2">
+        <!-- Populated dynamically -->
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification (replaces alert) -->
+  <div id="toastNotification" role="status" aria-live="polite" class="fixed bottom-5 right-5 z-50 pointer-events-none opacity-0 translate-y-2 transition-all duration-300">
+    <div class="px-4 py-2.5 rounded-xl bg-slate-900 dark:bg-white text-white dark:text-slate-900 text-xs font-mono shadow-lg border border-slate-700 dark:border-slate-200">
+      Copied shijuadi123@gmail.com to clipboard
+    </div>
+  </div>
+
+  <!-- Self-Contained JavaScript -->
+  <script>
+    (function () {
+      'use strict';
+
+      /* ---------------------------------------------------------
+         1. THEME MANAGEMENT (Light / Dark Mode with Persistence)
+      --------------------------------------------------------- */
+      const htmlEl = document.documentElement;
+      const themeToggleBtn = document.getElementById('themeToggle');
+
+      function applyInitialTheme() {
+        try {
+          const savedTheme = localStorage.getItem('adithyan_portfolio_theme');
+          if (savedTheme === 'dark' || (!savedTheme && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+            htmlEl.classList.add('dark');
+          } else {
+            htmlEl.classList.remove('dark');
+          }
+        } catch (e) {
+          if (window.matchMedia('(prefers-color-scheme: dark)').matches) {
+            htmlEl.classList.add('dark');
+          }
+        }
+      }
+
+      applyInitialTheme();
+
+      if (themeToggleBtn) {
+        themeToggleBtn.addEventListener('click', function () {
+          const isDark = htmlEl.classList.toggle('dark');
+          try {
+            localStorage.setItem('adithyan_portfolio_theme', isDark ? 'dark' : 'light');
+          } catch (e) {}
+        });
+      }
+
+      /* ---------------------------------------------------------
+         2. MOBILE NAVIGATION MENU
+      --------------------------------------------------------- */
+      const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+      const mobileMenu = document.getElementById('mobileMenu');
+      const mobileNavLinks = document.querySelectorAll('.mobile-nav-link');
+
+      if (mobileMenuBtn && mobileMenu) {
+        mobileMenuBtn.addEventListener('click', function () {
+          const isHidden = mobileMenu.classList.toggle('hidden');
+          mobileMenuBtn.setAttribute('aria-expanded', String(!isHidden));
+        });
+
+        mobileNavLinks.forEach(function (link) {
+          link.addEventListener('click', function () {
+            mobileMenu.classList.add('hidden');
+            mobileMenuBtn.setAttribute('aria-expanded', 'false');
+          });
+        });
+      }
+
+      /* ---------------------------------------------------------
+         3. ONE-CLICK COPY EMAIL (file:// safe fallback)
+      --------------------------------------------------------- */
+      const copyEmailBtn = document.getElementById('copyEmailBtn');
+      const toast = document.getElementById('toastNotification');
+      let toastTimer = null;
+
+      function showToast() {
+        if (!toast) return;
+        toast.classList.remove('opacity-0', 'translate-y-2');
+        toast.classList.add('opacity-100', 'translate-y-0');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(function () {
+          toast.classList.remove('opacity-100', 'translate-y-0');
+          toast.classList.add('opacity-0', 'translate-y-2');
+        }, 2500);
+      }
+
+      if (copyEmailBtn) {
+        copyEmailBtn.addEventListener('click', function () {
+          const email = 'shijuadi123@gmail.com';
+          const tempInput = document.createElement('textarea');
+          tempInput.value = email;
+          tempInput.setAttribute('readonly', '');
+          tempInput.style.position = 'fixed';
+          tempInput.style.opacity = '0';
+          document.body.appendChild(tempInput);
+          tempInput.select();
+          try {
+            document.execCommand('copy');
+            showToast();
+          } catch (err) {
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+              navigator.clipboard.writeText(email).then(showToast).catch(function () {});
+            }
+          }
+          document.body.removeChild(tempInput);
+        });
+      }
+
+      /* ---------------------------------------------------------
+         4. INTERACTIVE SKILL FILTERING
+      --------------------------------------------------------- */
+      const filterBtns = document.querySelectorAll('.skill-filter-btn');
+      const skillItems = document.querySelectorAll('.skill-item');
+
+      filterBtns.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          const selected = btn.getAttribute('data-filter');
+
+          filterBtns.forEach(function (b) {
+            b.classList.remove('bg-slate-900', 'text-white', 'dark:bg-white', 'dark:text-slate-900');
+            b.classList.add('text-slate-600', 'dark:text-slate-300');
+          });
+          btn.classList.add('bg-slate-900', 'text-white', 'dark:bg-white', 'dark:text-slate-900');
+          btn.classList.remove('text-slate-600', 'dark:text-slate-300');
+
+          skillItems.forEach(function (item) {
+            const cats = (item.getAttribute('data-category') || '').split(' ');
+            if (selected === 'all' || cats.includes(selected)) {
+              item.classList.remove('hidden');
+            } else {
+              item.classList.add('hidden');
+            }
+          });
+        });
+      });
+
+      /* ---------------------------------------------------------
+         5. FULL-SCREEN CERTIFICATE IMAGE LIGHTBOX WITH ZOOM
+      --------------------------------------------------------- */
+      const certificates = {
+        rafas: {
+          badge: 'CERTIFICATE NO. 507320 · ISSUED 23 OCTOBER 2026',
+          title: 'Student Coordinator (Hospitality), RAFAS 2026',
+          primarySrc: 'WhatsApp Image 2026-11-26 at 2.39.31 AM.jpeg',
+          altSrc: 'cert-rafas.jpg',
+          metaLeft: 'Lovely Professional University · Phagwara (Punjab), India',
+          metaRight: '25–26 SEP 2026'
+        },
+        photography: {
+          badge: 'DICE ID: CRZ111719 · CORIZO × MOOD INDIGO',
+          title: 'Certificate of Training in Photography',
+          primarySrc: 'WhatsApp Image 2026-11-26 at 2.40.08 AM.jpeg',
+          altSrc: 'cert-photography.jpg',
+          metaLeft: 'Corizo, in association with Mood Indigo',
+          metaRight: '5 OCT 2026 – 5 NOV 2026'
+        }
+      };
+
+      const certLightbox = document.getElementById('certLightbox');
+      const lightboxBackdrop = document.getElementById('lightboxBackdrop');
+      const closeLightboxBtn = document.getElementById('closeLightboxBtn');
+      const toggleZoomBtn = document.getElementById('toggleZoomBtn');
+      const lightboxBadge = document.getElementById('lightboxBadge');
+      const lightboxTitle = document.getElementById('lightboxTitle');
+      const lightboxImg = document.getElementById('lightboxImg');
+      const lightboxCaption = document.getElementById('lightboxCaption');
+      const openLightboxBtns = document.querySelectorAll('.open-lightbox-btn');
+
+      function resetZoom() {
+        if (!lightboxImg) return;
+        lightboxImg.classList.remove('zoomed');
+        if (toggleZoomBtn) toggleZoomBtn.textContent = 'Zoom +';
+      }
+
+      function toggleZoom() {
+        if (!lightboxImg) return;
+        const isZoomed = lightboxImg.classList.toggle('zoomed');
+        if (toggleZoomBtn) {
+          toggleZoomBtn.textContent = isZoomed ? 'Zoom −' : 'Zoom +';
+        }
+      }
+
+      function openLightbox(certKey) {
+        const item = certificates[certKey];
+        if (!item || !certLightbox) return;
+
+        resetZoom();
+        lightboxBadge.textContent = item.badge;
+        lightboxTitle.textContent = item.title;
+
+        lightboxImg.dataset.triedAlt = '';
+        lightboxImg.onerror = function () {
+          if (!lightboxImg.dataset.triedAlt) {
+            lightboxImg.dataset.triedAlt = '1';
+            lightboxImg.src = item.altSrc;
+          }
+        };
+        lightboxImg.src = item.primarySrc;
+        lightboxImg.alt = item.title;
+
+        lightboxCaption.innerHTML = `
+          <span>${item.metaLeft}</span>
+          <span>${item.metaRight} &middot; Click image to toggle zoom</span>
+        `;
+
+        certLightbox.classList.remove('hidden');
+        certLightbox.classList.add('flex');
+        document.body.style.overflow = 'hidden';
+      }
+
+      function closeLightbox() {
+        if (!certLightbox) return;
+        resetZoom();
+        certLightbox.classList.add('hidden');
+        certLightbox.classList.remove('flex');
+        document.body.style.overflow = '';
+      }
+
+      openLightboxBtns.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          openLightbox(btn.getAttribute('data-cert'));
+        });
+      });
+
+      if (toggleZoomBtn) toggleZoomBtn.addEventListener('click', toggleZoom);
+      if (lightboxImg) lightboxImg.addEventListener('click', toggleZoom);
+      if (closeLightboxBtn) closeLightboxBtn.addEventListener('click', closeLightbox);
+      if (lightboxBackdrop) lightboxBackdrop.addEventListener('click', closeLightbox);
+
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape' && certLightbox && !certLightbox.classList.contains('hidden')) {
+          closeLightbox();
+        }
+      });
+
+      /* ---------------------------------------------------------
+         6. SUBTLE MATHEMATICAL LISSAJOUS & HARMONIC HERO CANVAS
+      --------------------------------------------------------- */
+      function initMathCanvas() {
+        const canvas = document.getElementById('mathCanvas');
+        if (!canvas) return;
+        const ctx = canvas.getContext('2d');
+        if (!ctx) return;
+
+        let width = 0;
+        let height = 0;
+        let phase = 0;
+
+        function resizeCanvas() {
+          const rect = canvas.parentElement.getBoundingClientRect();
+          const dpr = Math.min(window.devicePixelRatio || 1, 2);
+          width = rect.width;
+          height = rect.height;
+          canvas.width = width * dpr;
+          canvas.height = height * dpr;
+          ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        }
+
+        resizeCanvas();
+        window.addEventListener('resize', resizeCanvas);
+
+        function animate() {
+          ctx.clearRect(0, 0, width, height);
+
+          const isDark = htmlEl.classList.contains('dark');
+          ctx.strokeStyle = isDark ? 'rgba(92, 133, 230, 0.13)' : 'rgba(36, 62, 122, 0.09)';
+          ctx.lineWidth = 1.25;
+
+          const cx = width * 0.52;
+          const cy = height * 0.5;
+          const rx = Math.min(width * 0.34, 280);
+          const ry = Math.min(height * 0.4, 190);
+
+          // Parametric Lissajous curve x = A sin(3t + delta), y = B sin(4t)
+          ctx.beginPath();
+          const steps = 360;
+          for (let i = 0; i <= steps; i++) {
+            const t = (i / steps) * Math.PI * 2;
+            const x = cx + rx * Math.sin(3 * t + phase);
+            const y = cy + ry * Math.sin(4 * t);
+            if (i === 0) {
+              ctx.moveTo(x, y);
+            } else {
+              ctx.lineTo(x, y);
+            }
+          }
+          ctx.stroke();
+
+          phase += 0.0035;
+          requestAnimationFrame(animate);
+        }
+
+        animate();
+      }
+
+      window.onload = function () {
+        initMathCanvas();
+      };
+    })();
+  </script>
+</body>
+</html>
